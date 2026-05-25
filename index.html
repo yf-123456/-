@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知途导航 - 网络学习一站式入口</title>
+<style>
+/* ========== CSS Variables / Themes ========== */
+:root {
+  --transition-speed: 0.35s;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-main: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-hover: 0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* Theme: Classic White */
+[data-theme="light"] {
+  --bg-primary: #f8f9fb;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f7fa;
+  --bg-ad: #f0f2f5;
+  --bg-search: #f0f2f5;
+  --bg-search-focus: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #5a5d6b;
+  --text-muted: #9498a3;
+  --text-link: #3b3f50;
+  --text-link-hover: #2563eb;
+  --border: #e8eaef;
+  --border-light: #f0f2f5;
+  --accent: #4f6ef7;
+  --accent-light: #eef1ff;
+  --accent-soft: rgba(79,110,247,0.06);
+  --tag-bg: #eef1ff;
+  --tag-text: #4f6ef7;
+  --icon-bg: #f5f6fa;
+  --divider: #eef0f4;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-hover: 0 10px 28px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.03);
+  --shadow-ad: 0 1px 4px rgba(0,0,0,0.04);
+  --overlay: rgba(0,0,0,0.02);
+}
+
+/* Theme: Classic Dark */
+[data-theme="dark"] {
+  --bg-primary: #111318;
+  --bg-secondary: #181b22;
+  --bg-card: #1c1f27;
+  --bg-card-hover: #23262f;
+  --bg-ad: #1a1d25;
+  --bg-search: #23262f;
+  --bg-search-focus: #2a2d38;
+  --text-primary: #e4e6ef;
+  --text-secondary: #9ca0b0;
+  --text-muted: #666a78;
+  --text-link: #c4c7d4;
+  --text-link-hover: #7b9fff;
+  --border: #262934;
+  --border-light: #1f222c;
+  --accent: #6c8aff;
+  --accent-light: #1e2440;
+  --accent-soft: rgba(108,138,255,0.08);
+  --tag-bg: #1e2440;
+  --tag-text: #6c8aff;
+  --icon-bg: #222530;
+  --divider: #232630;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-hover: 0 10px 30px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.2);
+  --shadow-ad: 0 1px 4px rgba(0,0,0,0.25);
+  --overlay: rgba(255,255,255,0.01);
+}
+
+/* Theme: Ocean Breeze */
+[data-theme="ocean"] {
+  --bg-primary: #eef4f8;
+  --bg-secondary: #f7fafd;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f6fb;
+  --bg-ad: #e8f0f6;
+  --bg-search: #e8f0f6;
+  --bg-search-focus: #ffffff;
+  --text-primary: #1a3048;
+  --text-secondary: #4a6078;
+  --text-muted: #8aa0b8;
+  --text-link: #2c4868;
+  --text-link-hover: #0ea5e9;
+  --border: #d8e4f0;
+  --border-light: #e6eef6;
+  --accent: #0ea5e9;
+  --accent-light: #e0f2fe;
+  --accent-soft: rgba(14,165,233,0.05);
+  --tag-bg: #e0f2fe;
+  --tag-text: #0284c7;
+  --icon-bg: #eaf4fb;
+  --divider: #e6eef6;
+  --shadow-card: 0 1px 3px rgba(14,165,233,0.03), 0 1px 2px rgba(14,165,233,0.03);
+  --shadow-hover: 0 10px 28px rgba(14,165,233,0.07), 0 4px 12px rgba(14,165,233,0.04);
+  --shadow-ad: 0 1px 4px rgba(14,165,233,0.04);
+  --overlay: rgba(14,165,233,0.015);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ========== Layout ========== */
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== Top Banner Ad ========== */
+.top-ad-bar {
+  background: var(--bg-ad);
+  border-bottom: 1px solid var(--border-light);
+  text-align: center;
+  padding: 12px 20px;
+  transition: all var(--transition-speed) ease;
+}
+.top-ad-bar .ad-placeholder {
+  display: inline-block;
+  min-width: 728px;
+  min-height: 90px;
+  background: var(--overlay);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 90px;
+  letter-spacing: 0.5px;
+}
+.top-ad-bar .ad-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========== Header ========== */
+.site-header {
+  padding: 36px 0 28px;
+  text-align: center;
+}
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.site-header .brand-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  transition: background var(--transition-speed) ease;
+}
+.site-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  transition: color var(--transition-speed) ease;
+}
+.site-header .tagline {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* ========== Theme Switcher ========== */
+.theme-switcher {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 3px;
+  transition: all var(--transition-speed) ease;
+}
+.theme-btn {
+  padding: 7px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 21px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-family: var(--font-main);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.theme-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
+.theme-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+/* ========== Search Bar ========== */
+.search-wrap {
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-search);
+  border: 1.5px solid transparent;
+  border-radius: 28px;
+  padding: 4px;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-card);
+}
+.search-box:focus-within {
+  background: var(--bg-search-focus);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  outline: none;
+}
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+.search-box .search-btn {
+  padding: 10px 24px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: opacity 0.2s ease;
+  letter-spacing: 0.3px;
+}
+.search-box .search-btn:hover { opacity: 0.88; }
+.search-engine-select {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.search-engine-select span {
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.search-engine-select span.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+/* ========== Main Layout: Sidebar + Content ========== */
+.main-container {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 48px;
+}
+
+/* ========== Sidebar Ad ========== */
+.sidebar-ad {
+  width: 160px;
+  flex-shrink: 0;
+}
+.sidebar-ad-inner {
+  position: sticky;
+  top: 24px;
+  background: var(--bg-ad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-ad);
+  transition: all var(--transition-speed) ease;
+}
+.sidebar-ad-inner .ad-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.sidebar-ad-inner .ad-placeholder {
+  min-width: 120px;
+  min-height: 400px;
+  background: var(--overlay);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+}
+
+/* ========== Content Area ========== */
+.content-area {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ========== Section Header Ad ========== */
+.section-ad {
+  background: var(--bg-ad);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-ad);
+  transition: all var(--transition-speed) ease;
+}
+.section-ad .ad-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.section-ad .ad-placeholder {
+  min-height: 60px;
+  background: var(--overlay);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 60px;
+  letter-spacing: 0.5px;
+}
+
+/* ========== Category Section ========== */
+.category {
+  margin-bottom: 32px;
+}
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.category-header .cat-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--icon-bg);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background var(--transition-speed) ease;
+}
+.category-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+  transition: color var(--transition-speed) ease;
+}
+.category-header .cat-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+/* ========== Link Card ========== */
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.link-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-soft);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: var(--radius-md);
+}
+.link-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.link-card:hover::before {
+  opacity: 1;
+}
+.link-card .link-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--icon-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+  transition: background var(--transition-speed) ease;
+}
+.link-card .link-info {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.link-card .link-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-link);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.25s ease;
+}
+.link-card:hover .link-name {
+  color: var(--text-link-hover);
+}
+.link-card .link-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* ========== Footer ========== */
+.site-footer {
+  text-align: center;
+  padding: 36px 20px 28px;
+  border-top: 1px solid var(--divider);
+  transition: border-color var(--transition-speed) ease;
+}
+.site-footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.site-footer a {
+  color: var(--accent);
+  transition: opacity 0.2s ease;
+}
+.site-footer a:hover { opacity: 0.75; }
+
+/* ========== Responsive ========== */
+@media (max-width: 900px) {
+  .main-container { flex-direction: column; }
+  .sidebar-ad { width: 100%; }
+  .sidebar-ad-inner {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .sidebar-ad-inner .ad-placeholder {
+    writing-mode: horizontal-tb;
+    min-height: 60px;
+    min-width: 200px;
+    flex: 1;
+  }
+  .link-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  }
+  .top-ad-bar .ad-placeholder { min-width: auto; min-height: 60px; line-height: 60px; font-size: 12px; }
+  .site-header h1 { font-size: 24px; }
+}
+@media (max-width: 480px) {
+  .wrapper { padding: 0 12px; }
+  .link-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .link-card { padding: 10px 12px; gap: 8px; }
+  .link-card .link-icon { width: 28px; height: 28px; font-size: 14px; }
+  .link-card .link-name { font-size: 13px; }
+  .search-box input { font-size: 14px; padding: 10px 12px; }
+  .search-box .search-btn { padding: 8px 18px; font-size: 13px; }
+  .theme-btn { padding: 6px 12px; font-size: 12px; }
+  .site-header { padding: 24px 0 20px; }
+  .category-header h2 { font-size: 15px; }
+}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ===== 顶部横幅广告 ===== -->
+<div class="top-ad-bar">
+  <span class="ad-label">广告位 · 顶部横幅 728×90</span>
+  <div class="ad-placeholder">
+    <!-- 替换为广告联盟代码，如 Google AdSense -->
+    广告位 — 728×90
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-icon">Z</div>
+      <h1>知途导航</h1>
+    </div>
+    <p class="tagline">精选网络学习资源 · 高效上网入口</p>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher" id="themeSwitcher">
+      <button class="theme-btn active" data-theme="light">经典纯白</button>
+      <button class="theme-btn" data-theme="dark">经典暗黑</button>
+      <button class="theme-btn" data-theme="ocean">海风浅蓝</button>
+    </div>
+  </header>
+
+  <!-- ===== Search ===== -->
+  <div class="search-wrap">
+    <div class="search-box" id="searchBox">
+      <input type="text" id="searchInput" placeholder="搜索网页或输入网址…" autocomplete="off">
+      <button class="search-btn" id="searchBtn">搜索</button>
+    </div>
+    <div class="search-engine-select">
+      <span class="active" data-engine="https://www.baidu.com/s?wd=">百度</span>
+      <span data-engine="https://www.google.com/search?q=">Google</span>
+      <span data-engine="https://www.bing.com/search?q=">Bing</span>
+    </div>
+  </div>
+
+  <!-- ===== Main: Sidebar + Content ===== -->
+  <div class="main-container">
+
+    <!-- 侧边栏广告 -->
+    <aside class="sidebar-ad">
+      <div class="sidebar-ad-inner">
+        <span class="ad-label">广告位</span>
+        <div class="ad-placeholder">
+          <!-- 替换为广告联盟代码 -->
+          侧边栏广告<br>160×400
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主体内容 -->
+    <main class="content-area">
+
+      <!-- 板块置顶广告 -->
+      <div class="section-ad">
+        <span class="ad-label">板块置顶广告位</span>
+        <div class="ad-placeholder">
+          <!-- 替换为广告联盟代码 -->
+          广告位 — 板块横幅
+        </div>
+      </div>
+
+      <!-- ===== 分类链接区 ===== -->
+
+      <!-- 网络技术 -->
+      <section class="category" id="cat-network">
+        <div class="category-header">
+          <div class="cat-icon">🌐</div>
+          <h2>网络技术</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-network"></div>
+      </section>
+
+      <!-- AI工具 -->
+      <section class="category" id="cat-ai">
+        <div class="category-header">
+          <div class="cat-icon">🤖</div>
+          <h2>AI 工具</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-ai"></div>
+      </section>
+
+      <!-- 编程学习 -->
+      <section class="category" id="cat-coding">
+        <div class="category-header">
+          <div class="cat-icon">💻</div>
+          <h2>编程学习</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-coding"></div>
+      </section>
+
+      <!-- 办公设计 -->
+      <section class="category" id="cat-office">
+        <div class="category-header">
+          <div class="cat-icon">📐</div>
+          <h2>办公设计</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-office"></div>
+      </section>
+
+      <!-- 资讯资源 -->
+      <section class="category" id="cat-news">
+        <div class="category-header">
+          <div class="cat-icon">📰</div>
+          <h2>资讯资源</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-news"></div>
+      </section>
+
+      <!-- 便民工具 -->
+      <section class="category" id="cat-tools">
+        <div class="category-header">
+          <div class="cat-icon">🛠</div>
+          <h2>便民工具</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-tools"></div>
+      </section>
+
+      <!-- 休闲娱乐 -->
+      <section class="category" id="cat-fun">
+        <div class="category-header">
+          <div class="cat-icon">🎮</div>
+          <h2>休闲娱乐</h2>
+          <span class="cat-count">8 个站点</span>
+        </div>
+        <div class="link-grid" id="grid-fun"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p>知途导航 — 网络学习一站式入口</p>
+    <p>© 2026 <a href="#">知途导航</a> · 本站链接均来源网络，版权归原作者所有</p>
+  </footer>
+
+</div>
+
+<!-- ========== JavaScript ========== -->
+<script>
+(function() {
+  'use strict';
+
+  // ========== 链接数据（在此增删改网址与文字） ==========
+  const siteData = {
+    network: [
+      { name: 'MDN Web Docs', desc: 'Web 技术权威文档', icon: '📘', url: 'https://developer.mozilla.org/zh-CN/' },
+      { name: 'W3School', desc: '在线 Web 教程', icon: '📗', url: 'https://www.w3school.com.cn/' },
+      { name: 'CSDN', desc: '中文 IT 技术社区', icon: '📝', url: 'https://www.csdn.net/' },
+      { name: '掘金', desc: '开发者技术社区', icon: '💎', url: 'https://juejin.cn/' },
+      { name: '博客园', desc: '开发者知识分享', icon: '🌱', url: 'https://www.cnblogs.com/' },
+      { name: 'Stack Overflow', desc: '全球编程问答社区', icon: '📚', url: 'https://stackoverflow.com/' },
+      { name: 'InfoQ', desc: '技术资讯与大会', icon: '📡', url: 'https://www.infoq.cn/' },
+      { name: 'V2EX', desc: '创意工作者社区', icon: '💡', url: 'https://www.v2ex.com/' },
+    ],
+    ai: [
+      { name: 'ChatGPT', desc: 'OpenAI 对话 AI', icon: '🧠', url: 'https://chat.openai.com/' },
+      { name: 'Claude', desc: 'Anthropic AI 助手', icon: '✨', url: 'https://claude.ai/' },
+      { name: 'Kimi', desc: '月之暗面智能助手', icon: '🌙', url: 'https://kimi.moonshot.cn/' },
+      { name: '通义千问', desc: '阿里 AI 大模型', icon: '☁️', url: 'https://tongyi.aliyun.com/' },
+      { name: '文心一言', desc: '百度 AI 大模型', icon: '🔷', url: 'https://yiyan.baidu.com/' },
+      { name: 'Hugging Face', desc: 'AI 模型社区', icon: '🤗', url: 'https://huggingface.co/' },
+      { name: 'Midjourney', desc: 'AI 图像生成', icon: '🎨', url: 'https://www.midjourney.com/' },
+      { name: 'Perplexity', desc: 'AI 搜索引擎', icon: '🔍', url: 'https://www.perplexity.ai/' },
+    ],
+    coding: [
+      { name: 'GitHub', desc: '代码托管平台', icon: '🐙', url: 'https://github.com/' },
+      { name: 'Gitee', desc: '国产代码托管', icon: '🏠', url: 'https://gitee.com/' },
+      { name: 'LeetCode', desc: '算法刷题平台', icon: '⚡', url: 'https://leetcode.cn/' },
+      { name: '牛客网', desc: '求职刷题平台', icon: '🐮', url: 'https://www.nowcoder.com/' },
+      { name: 'CodePen', desc: '前端在线编辑器', icon: '✏️', url: 'https://codepen.io/' },
+      { name: '阮一峰博客', desc: '技术博文与教程', icon: '📖', url: 'https://www.ruanyifeng.com/' },
+      { name: '菜鸟教程', desc: '编程入门教程', icon: '🐦', url: 'https://www.runoob.com/' },
+      { name: 'freeCodeCamp', desc: '免费编程学习', icon: '🔥', url: 'https://www.freecodecamp.org/chinese/' },
+    ],
+    office: [
+      { name: 'Canva', desc: '在线设计工具', icon: '🖌', url: 'https://www.canva.cn/' },
+      { name: 'ProcessOn', desc: '在线流程图绘制', icon: '📊', url: 'https://www.processon.com/' },
+      { name: 'Notion', desc: '全能笔记与协作', icon: '📋', url: 'https://www.notion.so/' },
+      { name: '石墨文档', desc: '在线协作文档', icon: '📄', url: 'https://shimo.im/' },
+      { name: '腾讯文档', desc: '腾讯在线文档', icon: '📃', url: 'https://docs.qq.com/' },
+      { name: 'Unsplash', desc: '免费高清图片', icon: '🖼', url: 'https://unsplash.com/' },
+      { name: 'IconFont', desc: '阿里矢量图标库', icon: '🎯', url: 'https://www.iconfont.cn/' },
+      { name: '稿定设计', desc: '在线快速做图', icon: '🎬', url: 'https://www.gaoding.com/' },
+    ],
+    news: [
+      { name: '知乎', desc: '高质量问答社区', icon: '❓', url: 'https://www.zhihu.com/' },
+      { name: '少数派', desc: '数字生活指南', icon: '⭐', url: 'https://sspai.com/' },
+      { name: '虎嗅', desc: '科技商业资讯', icon: '🐯', url: 'https://www.huxiu.com/' },
+      { name: '36氪', desc: '创业投资资讯', icon: '🦄', url: 'https://36kr.com/' },
+      { name: '果壳', desc: '泛科学内容平台', icon: '🔬', url: 'https://www.guokr.com/' },
+      { name: '豆瓣', desc: '书影音社区', icon: '📚', url: 'https://www.douban.com/' },
+      { name: 'B站', desc: '视频学习社区', icon: '📺', url: 'https://www.bilibili.com/' },
+      { name: '小红书', desc: '生活方式分享', icon: '📕', url: 'https://www.xiaohongshu.com/' },
+    ],
+    tools: [
+      { name: '百度翻译', desc: '在线多语翻译', icon: '🌍', url: 'https://fanyi.baidu.com/' },
+      { name: 'Convertio', desc: '文件格式转换', icon: '🔄', url: 'https://convertio.co/zh/' },
+      { name: '图片压缩', desc: 'TinyPNG 在线压缩', icon: '🗜', url: 'https://tinypng.com/' },
+      { name: 'JSON工具', desc: 'JSON 格式化校验', icon: '🔧', url: 'https://www.json.cn/' },
+      { name: 'IP查询', desc: 'IP 地址归属查询', icon: '📍', url: 'https://ip.tool.chinaz.com/' },
+      { name: '站长工具', desc: 'SEO 综合查询', icon: '📈', url: 'https://tool.chinaz.com/' },
+      { name: '快递查询', desc: '快递100 全网查', icon: '📦', url: 'https://www.kuaidi100.com/' },
+      { name: '万年历', desc: '农历节假日查询', icon: '📅', url: 'https://wannianli.tianqi.com/' },
+    ],
+    fun: [
+      { name: 'YouTube', desc: '全球视频平台', icon: '▶️', url: 'https://www.youtube.com/' },
+      { name: '抖音', desc: '短视频平台', icon: '🎵', url: 'https://www.douyin.com/' },
+      { name: '网易云音乐', desc: '音乐发现社区', icon: '🎧', url: 'https://music.163.com/' },
+      { name: 'Steam', desc: '游戏平台', icon: '🎮', url: 'https://store.steampowered.com/' },
+      { name: '虎牙直播', desc: '游戏直播平台', icon: '🐅', url: 'https://www.huya.com/' },
+      { name: '腾讯视频', desc: '在线视频平台', icon: '🎬', url: 'https://v.qq.com/' },
+      { name: 'Pixiv', desc: '插画创作社区', icon: '🖼', url: 'https://www.pixiv.net/' },
+      { name: '起点中文网', desc: '网络小说阅读', icon: '📖', url: 'https://www.qidian.com/' },
+    ],
+  };
+
+  // ========== 渲染链接卡片 ==========
+  function renderCards(gridId, sites) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = sites.map(s => `
+      <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-icon">${s.icon}</div>
+        <div class="link-info">
+          <div class="link-name">${s.name}</div>
+          <div class="link-desc">${s.desc}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  // 初始化所有分类
+  Object.keys(siteData).forEach(key => {
+    renderCards('grid-' + key, siteData[key]);
+  });
+
+  // ========== 主题切换 ==========
+  const themeBtns = document.querySelectorAll('.theme-btn');
+  const savedTheme = localStorage.getItem('zhitu-theme') || 'light';
+  document.body.setAttribute('data-theme', savedTheme);
+  themeBtns.forEach(btn => {
+    if (btn.dataset.theme === savedTheme) btn.classList.add('active');
+    else btn.classList.remove('active');
+  });
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const theme = this.dataset.theme;
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('zhitu-theme', theme);
+      themeBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ========== 搜索引擎切换 ==========
+  const engineSpans = document.querySelectorAll('.search-engine-select span');
+  let currentEngine = localStorage.getItem('zhitu-engine') || 'https://www.baidu.com/s?wd=';
+  engineSpans.forEach(span => {
+    if (span.dataset.engine === currentEngine) span.classList.add('active');
+    else span.classList.remove('active');
+  });
+  engineSpans.forEach(span => {
+    span.addEventListener('click', function() {
+      currentEngine = this.dataset.engine;
+      localStorage.setItem('zhitu-engine', currentEngine);
+      engineSpans.forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ========== 搜索功能 ==========
+  function doSearch() {
+    const input = document.getElementById('searchInput');
+    const query = input.value.trim();
+    if (!query) { input.focus(); return; }
+    // 判断是否为 URL
+    const urlPattern = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\S*)?$/i;
+    if (urlPattern.test(query)) {
+      const url = query.startsWith('http') ? query : 'https://' + query;
+      window.open(url, '_blank');
+    } else {
+      window.open(currentEngine + encodeURIComponent(query), '_blank');
+    }
+  }
+  document.getElementById('searchBtn').addEventListener('click', doSearch);
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+
+})();
+</script>
+</body>
+</html>
